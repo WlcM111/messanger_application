@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messenger Interface</title>
+
+    <!-- Стили -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Скрипты -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="settings.js" defer></script>
+    <!--<script src="contacts.js" defer></script>-->
+    <script src="msg_web.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+    <div class="messenger">
+        <!-- Sidebar with chat list -->
+        <div id="chatList" class="sidebar">
+            <!-- Header профиля -->
+            <div class="profile-header">
+                <img 
+                    src="https://via.placeholder.com/256" 
+                    alt="User Avatar" 
+                    class="user-avatar" 
+                    id="profileAvatar">
+                <span class="username" id="profileUsername">Loading</span>
+                <button 
+                    id="addContactButton" 
+                    class="add-contact" 
+                    aria-label="Add new contact">+</button> <!-- Кнопка добавления контакта -->
+            </div>
+            
+            <!-- Список чатов -->
+            <div class="chats" id="chats">
+                <!-- Здесь динамически будут подгружаться чаты -->
+            </div>
+        </div>
+
+        <!-- Chat window for conversation -->
+        <div id="chatWindow" class="chat-window">
+            <!-- Заголовок чата -->
+            <div class="chat-header">
+                <h3 id="chatWithName">Select a chat</h3>
+            </div>
+            
+            <!-- Список сообщений -->
+            <div class="messages" id="messagesList">
+                <!-- Сообщения -->
+            </div>
+            
+            <!-- Поле ввода сообщений -->
+            <div class="message-input">
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    placeholder="Type a message..." 
+                    aria-label="Message input">
+                <button 
+                    id="sendMessageButton" 
+                    aria-label="Send message">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden fields to store user IDs -->
+    <input type="hidden" id="currentUserID"> <!-- Текущий пользователь -->
+    <input type="hidden" id="selectedChatUserID"> <!-- ID выбранного чата -->
+
+    <!-- Модальное окно для поиска пользователей -->
+    <div id="addContactModal" class="modal hidden">
+        <div class="modal-content">
+            <!-- Кнопка закрытия -->
+            <button 
+                id="closeModalButton" 
+                class="close-modal" 
+                aria-label="Close search modal">×</button>
+            
+            <!-- Поиск пользователей -->
+            <h2>Search for Users</h2>
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Enter username" 
+                aria-label="Search username" 
+                required>
+            <button 
+                id="searchButton" 
+                aria-label="Search for users">Search</button>
+            
+            <!-- Результаты поиска -->
+            <div id="searchResults">
+                <!-- Здесь появятся результаты поиска -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

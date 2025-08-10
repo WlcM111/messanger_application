@@ -1,0 +1,310 @@
+/* Общие настройки */
+/* Общие настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #004aad, #0066cc);
+    color: #fff;
+    font-size: 16px;
+}
+
+/* Основной контейнер мессенджера */
+.messenger {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Боковая панель */
+.sidebar {
+    width: 33%;
+    background: #005fb8;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+}
+
+/* Заголовок профиля */
+.profile-header {
+    display: flex;
+    align-items: center;
+    padding: 1.5em;
+    background: linear-gradient(135deg, #0066cc, #004aad);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid #003b80;
+}
+
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+}
+
+.username {
+    margin-left: 1em;
+    font-weight: bold;
+    font-size: 1.3em;
+    color: #fff;
+}
+
+/* Кнопка добавления контакта */
+.add-contact {
+    margin-left: auto;
+    padding: 10px 15px;
+    font-size: 1.2rem;
+    background: #00c853;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.add-contact:hover {
+    transform: scale(1.1);
+    background: #00e676;
+}
+
+/* Список чатов */
+.chats {
+    flex-grow: 1;
+    padding: 1em;
+}
+
+.chat-item {
+    padding: 1em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    background: #0066cc;
+    border-radius: 10px;
+    margin-bottom: 1em;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.chat-item strong {
+    color: #fff;
+    font-size: 1em;
+}
+
+.chat-item p {
+    color: #cce6ff;
+    font-size: 0.9em;
+    margin-top: 0.5em;
+}
+
+.chat-item:hover {
+    background: #0088ff;
+    transform: scale(1.02);
+}
+
+/* Основное окно чата */
+.chat-window {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f4faff;
+}
+
+.chat-header {
+    padding: 1em;
+    background: linear-gradient(135deg, #004aad, #007bff);
+    color: #fff;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.messages {
+    flex-grow: 1;
+    padding: 1.5em;
+    overflow-y: auto;
+    background: #f4faff;
+}
+
+.message {
+    padding: 0.7em 1.2em;
+    margin: 0.5em 0;
+    border-radius: 10px;
+    background: #007bff;
+    color: #fff;
+    max-width: 70%;
+    font-size: 0.95em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Поле ввода сообщения */
+.message-input {
+    display: flex;
+    padding: 1em;
+    background: #e6f3ff;
+    border-top: 1px solid #cce0ff;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.message-input input {
+    flex-grow: 1;
+    padding: 0.7em;
+    border: 1px solid #cce0ff;
+    border-radius: 20px;
+    outline: none;
+    font-size: 1em;
+    transition: border 0.2s ease;
+}
+
+.message-input input:focus {
+    border: 1px solid #007bff;
+}
+
+.message-input button {
+    margin-left: 0.5em;
+    padding: 0.7em 1.5em;
+    border: none;
+    border-radius: 20px;
+    background: #007bff;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.message-input button:hover {
+    background: #005fb8;
+    transform: scale(1.05);
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    margin-bottom: 1em;
+    color: #333;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.modal-content button {
+    padding: 0.5em 1em;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal-content button:hover {
+    background: #005fb8;
+}
+
+/* Результаты поиска */
+#searchResults {
+    margin-top: 1em;
+    max-height: 300px; /* Ограничение по высоте */
+    overflow-y: auto; /* Скроллинг для длинных списков */
+}
+
+.search-result {
+    background-color: #007bff; /* Темный фон для результатов */
+    color: white; /* Белый цвет текста */
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-result:hover {
+    background-color: #005fb8; /* Изменение фона при наведении */
+}
+
+/* Скрытые элементы */
+.hidden {
+    display: none;
+}
+
+/* Аутентификация */
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 2em;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: #333;
+}
+
+.auth-container h2 {
+    font-size: 1.8em;
+    color: #007bff;
+    margin-bottom: 1em;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 0.8em;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.auth-container button:hover {
+    background: #005fb8;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 1em;
+}
